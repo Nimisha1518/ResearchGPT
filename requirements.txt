@@ -5,6 +5,7 @@ langchain-community
 langchain-chroma
 langchain-google-genai
 sentence-transformers
-pypdf
+pymupdf
+gunicorn
 chromadb
 pydantic

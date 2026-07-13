@@ -1,5 +1,14 @@
-# ResearchGPT
+---
+title: ResearchGPT
+emoji: 📄
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
 
+# ResearchGPT
 ResearchGPT is a Flask-based research paper assistant that lets you upload PDF papers, index them into a local Chroma vector database, and ask citation-backed questions using Gemini.
 
 ## Features
@@ -91,5 +100,5 @@ http://localhost:5000
 ## Notes
 
 - Uploaded PDFs and the local Chroma database are intentionally ignored by git.
-- The app requires a valid `GEMINI_API_KEY` for chat and summary generation.
+- The app requires a valid `GEMINI_API_KEY` for chat and summary generation. **For Hugging Face Spaces deployments, this key must be set as a Repository Secret in the Space's settings (do not commit it to the repo).**
 - The embedding model is downloaded locally the first time the app initializes.

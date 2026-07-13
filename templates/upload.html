@@ -8,7 +8,7 @@
     <!-- Upload Dropzone Card -->
     <div class="col-lg-5">
         <div class="glass-card p-4">
-            <h4 class="card-section-title text-white mb-3">Add Research Papers</h4>
+            <h4 class="card-section-title text-dark mb-3">Add Research Papers</h4>
             <p class="text-muted small mb-4">
                 Upload one or multiple research papers in PDF format. The system will automatically parse the text, generate vector embeddings, and store them in the Chroma vector database.
             </p>
@@ -18,7 +18,7 @@
                 <div class="upload-dropzone" id="dropzone">
                     <input type="file" id="fileInput" name="files" multiple accept=".pdf" class="d-none">
                     <i class="fa-solid fa-cloud-arrow-up dropzone-icon mb-3"></i>
-                    <h5 class="text-white mb-2">Drag & Drop PDFs Here</h5>
+                    <h5 class="text-dark mb-2">Drag & Drop PDFs Here</h5>
                     <p class="text-muted small mb-3">or click to browse your local files</p>
                     <button type="button" class="btn btn-outline-primary btn-sm px-4" onclick="document.getElementById('fileInput').click()">
                         Select Files
@@ -28,7 +28,7 @@
 
             <!-- Selection and Upload Feedback -->
             <div id="selectedFilesArea" class="mt-4 d-none">
-                <h6 class="text-white mb-2">Selected Files:</h6>
+                <h6 class="text-dark mb-2">Selected Files:</h6>
                 <div class="selected-files-list list-group mb-3" id="selectedFilesList"></div>
                 <div class="d-grid">
                     <button type="button" class="btn btn-primary" id="startUploadBtn">
@@ -43,9 +43,9 @@
                     <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
                         <span class="visually-hidden">Loading...</span>
                     </div>
-                    <h5 class="text-white mb-2">Generating Embeddings...</h5>
+                    <h5 class="text-dark mb-2">Generating Embeddings...</h5>
                     <p class="text-muted small mb-0 px-4">
-                        Extracting pages, generating sentence embeddings, and saving to database. This may take up to a minute for larger papers.
+                        Extracting pages, generating sentence embeddings, and saving to database. This may take 10-20 seconds or more for larger papers.
                     </p>
                 </div>
             </div>
@@ -56,7 +56,7 @@
     <div class="col-lg-7">
         <div class="glass-card p-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h4 class="card-section-title text-white mb-0">Indexed Papers</h4>
+                <h4 class="card-section-title text-dark mb-0">Indexed Papers</h4>
                 <button class="btn btn-sm btn-icon-only text-muted hover-white" onclick="refreshFilesList()">
                     <i class="fa-solid fa-rotate"></i>
                 </button>
@@ -78,7 +78,7 @@
                                     <td>
                                         <div class="d-flex align-items-center overflow-hidden">
                                             <i class="fa-solid fa-file-pdf text-danger fs-4 me-3 flex-shrink-0"></i>
-                                            <span class="file-name text-white text-truncate" title="{{ file.filename }}">{{ file.filename }}</span>
+                                            <span class="file-name text-dark text-truncate" title="{{ file.filename }}">{{ file.filename }}</span>
                                         </div>
                                     </td>
                                     <td><span class="text-muted small">{{ file.size_mb }} MB</span></td>
@@ -114,7 +114,7 @@
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content glass-card">
             <div class="modal-header border-bottom-0 pb-0">
-                <h5 class="modal-title text-white" id="summaryModalLabel">
+                <h5 class="modal-title text-dark" id="summaryModalLabel">
                     <i class="fa-solid fa-wand-magic-sparkles text-gradient me-2"></i>Executive Summary
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -131,7 +131,7 @@
                 </div>
                 
                 <!-- Markdown rendered summary content -->
-                <div id="summaryModalContent" class="text-white d-none markdown-body"></div>
+                <div id="summaryModalContent" class="text-dark d-none markdown-body"></div>
             </div>
             <div class="modal-footer border-top-0 pt-0">
                 <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close Summary</button>
@@ -191,7 +191,7 @@
         selectedFilesList.innerHTML = '';
         filesQueue.forEach((file, index) => {
             const item = document.createElement('div');
-            item.className = 'list-group-item bg-dark-soft border-0 text-white d-flex justify-content-between align-items-center mb-2 rounded';
+            item.className = 'list-group-item bg-white-soft border-0 text-dark d-flex justify-content-between align-items-center mb-2 rounded';
             item.innerHTML = `
                 <div class="d-flex align-items-center overflow-hidden">
                     <i class="fa-solid fa-file-pdf text-danger me-2"></i>
@@ -299,7 +299,7 @@
             .replace(/\*(.*?)\*/g, '<em>$1</em>')
             .replace(/### (.*?)(?:<br>|$)/g, '<h5 class="text-info mt-3">$1</h5>')
             .replace(/## (.*?)(?:<br>|$)/g, '<h4 class="text-primary mt-3">$1</h4>')
-            .replace(/# (.*?)(?:<br>|$)/g, '<h3 class="text-white mt-4">$1</h3>')
+            .replace(/# (.*?)(?:<br>|$)/g, '<h3 class="text-dark mt-4">$1</h3>')
             .replace(/- (.*?)(?:<br>|$)/g, '<div class="ps-3 d-flex align-items-start mb-1"><i class="fa-solid fa-circle-dot text-primary-soft me-2 mt-1 fs-6-sm"></i><div>$1</div></div>')
             .replace(/^\d+\.\s(.*)/gm, '<li>$1</li>');
         return html;
@@ -320,7 +320,7 @@
                             <td>
                                 <div class="d-flex align-items-center overflow-hidden">
                                     <i class="fa-solid fa-file-pdf text-danger fs-4 me-3 flex-shrink-0"></i>
-                                    <span class="file-name text-white text-truncate" title="${file.filename}">${file.filename}</span>
+                                    <span class="file-name text-dark text-truncate" title="${file.filename}">${file.filename}</span>
                                 </div>
                             </td>
                             <td><span class="text-muted small">${file.size_mb} MB</span></td>

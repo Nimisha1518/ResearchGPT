@@ -1,6 +1,6 @@
 import os
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_community.document_loaders import PyMuPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_community.embeddings import HuggingFaceEmbeddings
@@ -33,8 +33,8 @@ class ResearchPaperRAG:
         filename = os.path.basename(file_path)
         print(f"Loading and processing PDF: {filename}...")
         
-        # Load PDF using PyPDFLoader
-        loader = PyPDFLoader(file_path)
+        # Load PDF using PyMuPDFLoader
+        loader = PyMuPDFLoader(file_path)
         docs = loader.load()
         
         # Split documents into chunks

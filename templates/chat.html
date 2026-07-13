@@ -24,7 +24,7 @@
                 <label for="focusSelect" class="text-muted small fw-bold mb-0 text-nowrap">
                     <i class="fa-solid fa-crosshairs text-primary me-1"></i> QUERY FOCUS:
                 </label>
-                <select id="focusSelect" class="form-select form-select-sm bg-dark border-secondary text-white rounded-pill px-3" style="max-width: 300px;">
+                <select id="focusSelect" class="form-select form-select-sm bg-white border-light text-dark rounded-pill px-3" style="max-width: 300px;">
                     <option value="">All Uploaded Papers</option>
                     {% if files %}
                         {% for file in files %}
@@ -41,54 +41,46 @@
 
         <!-- Scrollable Messages Window -->
         <div class="chat-messages-container flex-grow-1 p-4" id="chatMessages">
-            <!-- Welcome Message -->
-            <div class="chat-message system mb-4">
-                <div class="message-bubble glass-card p-4 max-width-600">
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="ai-avatar bg-primary-soft text-primary me-3">
-                            <i class="fa-solid fa-brain-circuit"></i>
-                        </div>
-                        <div>
-                            <h5 class="text-white mb-0">ResearchGPT Assistant</h5>
-                            <span class="text-muted small">Powered by RAG & Gemini API</span>
-                        </div>
-                    </div>
-                    <p class="text-muted small mb-3">
-                        Ask any complex question across your document library. I will perform semantic search, find the most relevant paragraphs, synthesize a logical answer, and cite the papers directly.
-                    </p>
-                    
-                    <h6 class="text-white small mb-2"><i class="fa-solid fa-lightbulb text-warning me-1"></i> Try asking:</h6>
-                    <div class="d-flex flex-column gap-2" id="suggestedPrompts">
-                        <button class="btn btn-dark-soft btn-sm text-start prompt-suggestion">"What is the main methodology proposed in the papers?"</button>
-                        <button class="btn btn-dark-soft btn-sm text-start prompt-suggestion">"Summarize the core results and findings."</button>
-                        <button class="btn btn-dark-soft btn-sm text-start prompt-suggestion">"Compare the limitations discussed in the literature."</button>
-                    </div>
+            <!-- Welcome Message / Empty State -->
+            <div class="empty-state-container d-flex flex-column align-items-center justify-content-center w-100 mt-5 pt-5">
+                <img src="{{ url_for('static', filename='images/robot.png') }}" alt="Robot" class="empty-state-img mb-3" style="width: 250px; height: auto; animation: floating 3s ease-in-out infinite;">
+                <h2 class="fw-bold mb-4" style="color: #1e293b; font-size: 2.5rem; letter-spacing: -1px;">How can I help you?</h2>
+                
+                <!-- Suggestions above input -->
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-3" id="suggestedPrompts">
+                    <button class="btn btn-white rounded-pill px-4 py-2 prompt-suggestion shadow-sm fw-medium border-light d-flex align-items-center"><i class="fa-solid fa-cube me-2 text-muted"></i>Methodology</button>
+                    <button class="btn btn-white rounded-pill px-4 py-2 prompt-suggestion shadow-sm fw-medium border-light d-flex align-items-center"><i class="fa-solid fa-chart-line me-2 text-muted"></i>Results</button>
+                    <button class="btn btn-white rounded-pill px-4 py-2 prompt-suggestion shadow-sm fw-medium border-light d-flex align-items-center"><i class="fa-solid fa-scale-balanced me-2 text-muted"></i>Limitations</button>
+                    <button class="btn btn-white rounded-pill px-4 py-2 prompt-suggestion shadow-sm fw-medium border-light d-flex align-items-center"><i class="fa-solid fa-flask me-2 text-muted"></i>Experiments</button>
                 </div>
             </div>
         </div>
 
         <!-- Chat Input Form -->
-        <div class="chat-input-wrapper p-4 border-top">
-            <form id="chatForm" class="d-flex gap-2 align-items-center">
-                <div class="input-group">
-                    <input type="text" id="userInput" class="form-control bg-dark border-secondary text-white px-4 py-3" placeholder="Ask a question about your papers..." autocomplete="off">
-                    <button type="submit" class="btn btn-primary px-4" id="sendBtn">
+        <div class="chat-input-wrapper p-4 pb-5 d-flex justify-content-center border-0 bg-transparent mt-auto w-100">
+            <div class="w-100 position-relative shadow-lg rounded-pill bg-white p-2" style="max-width: 800px; border: 1px solid rgba(0,0,0,0.05);">
+                <form id="chatForm" class="d-flex gap-2 align-items-center mb-0">
+                    <button type="button" class="btn btn-light rounded-circle ms-1 d-flex align-items-center justify-content-center text-muted border border-light bg-light hover-bg-white" style="width: 45px; height: 45px;"><i class="fa-solid fa-plus"></i></button>
+                    <input type="text" id="userInput" class="form-control border-0 shadow-none bg-transparent fs-5 px-3 py-2 text-dark" placeholder="Typing Here..." autocomplete="off">
+                    
+                    <button type="button" class="btn btn-link text-muted me-2"><i class="fa-solid fa-microphone"></i></button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center gap-2" id="sendBtn" style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); border: none;">
                         <i class="fa-solid fa-paper-plane"></i>
                     </button>
-                </div>
-            </form>
-            <div class="d-flex justify-content-between align-items-center mt-2 px-1">
-                <span class="text-muted small" id="currentFocusLabel">Focusing on: All Papers</span>
-                <span class="text-muted small" id="typingIndicator" style="display: none;">
-                    <i class="fa-solid fa-circle-notch fa-spin text-primary me-1"></i> Searching & synthesizing answers...
-                </span>
+                </form>
             </div>
+        </div>
+        <div class="d-flex justify-content-center align-items-center mt-2 px-1 mb-3">
+            <span class="text-muted small" id="currentFocusLabel">Focusing on: All Papers</span>
+            <span class="text-muted small ms-3" id="typingIndicator" style="display: none;">
+                <i class="fa-solid fa-circle-notch fa-spin text-primary me-1"></i> Searching & synthesizing answers...
+            </span>
         </div>
     </div>
 
     <!-- Citations Inspector Sidebar (Right Side) -->
-    <div class="chat-citations-sidebar border-start p-4 d-none d-lg-block" id="citationsSidebar">
-        <h5 class="text-white mb-3"><i class="fa-solid fa-quote-right text-gradient me-2"></i>Sources Inspector</h5>
+    <div class="chat-citations-sidebar border-start p-4 d-none d-lg-block bg-white" id="citationsSidebar">
+        <h5 class="text-dark mb-3"><i class="fa-solid fa-quote-right text-gradient me-2"></i>Sources Inspector</h5>
         <p class="text-muted small mb-4">
             Click on any citation index inside the AI's response to inspect the exact retrieved text chunk and its page references.
         </p>
@@ -155,23 +147,22 @@
         activeSources = [];
         // Reset chat screen
         chatMessages.innerHTML = `
-            <div class="chat-message system mb-4">
-                <div class="message-bubble glass-card p-4 max-width-600">
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="ai-avatar bg-primary-soft text-primary me-3">
-                            <i class="fa-solid fa-brain-circuit"></i>
-                        </div>
-                        <div>
-                            <h5 class="text-white mb-0">ResearchGPT Assistant</h5>
-                            <span class="text-muted small">Powered by RAG & Gemini API</span>
-                        </div>
-                    </div>
-                    <p class="text-muted small mb-3">
-                        Chat history cleared. Send a new message to start a clean search.
-                    </p>
+            <div class="empty-state-container d-flex flex-column align-items-center justify-content-center w-100 mt-5 pt-5">
+                <img src="{{ url_for('static', filename='images/robot.png') }}" alt="Robot" class="empty-state-img mb-3" style="width: 250px; height: auto; animation: floating 3s ease-in-out infinite;">
+                <h2 class="fw-bold mb-4" style="color: #1e293b; font-size: 2.5rem; letter-spacing: -1px;">How can I help you?</h2>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                    <button class="btn btn-white rounded-pill px-4 py-2 prompt-suggestion shadow-sm fw-medium border-light d-flex align-items-center"><i class="fa-solid fa-cube me-2 text-muted"></i>Methodology</button>
+                    <button class="btn btn-white rounded-pill px-4 py-2 prompt-suggestion shadow-sm fw-medium border-light d-flex align-items-center"><i class="fa-solid fa-chart-line me-2 text-muted"></i>Results</button>
                 </div>
             </div>
         `;
+        // reattach suggestion listeners
+        document.querySelectorAll('.prompt-suggestion').forEach(btn => {
+            btn.addEventListener('click', () => {
+                userInput.value = btn.textContent.replace(/"/g, '');
+                userInput.focus();
+            });
+        });
         resetCitationsSidebar();
     });
 
@@ -221,6 +212,12 @@
         // Add user message to UI
         appendMessage('user', query);
         userInput.value = '';
+
+        // Remove empty state if it exists
+        const emptyState = document.querySelector('.empty-state-container');
+        if(emptyState) {
+            emptyState.remove();
+        }
 
         // Show typing indicator
         typingIndicator.style.display = 'inline-block';
@@ -280,14 +277,14 @@
             `;
         } else if (role === 'assistant') {
             content = `
-                <div class="message-bubble glass-card p-3 max-width-600 rounded-4">
+                <div class="message-bubble bg-white p-3 max-width-600 rounded-4 shadow-sm border border-light">
                     <div class="d-flex align-items-center mb-2">
                         <div class="ai-avatar bg-primary-soft text-primary me-2 fs-6-sm">
                             <i class="fa-solid fa-brain-circuit"></i>
                         </div>
-                        <span class="text-white small fw-bold">ResearchGPT</span>
+                        <span class="text-dark small fw-bold">ResearchGPT</span>
                     </div>
-                    <div class="message-text text-white-80 text-wrap">${parseAiResponse(text)}</div>
+                    <div class="message-text text-dark text-wrap">${parseAiResponse(text)}</div>
                 </div>
             `;
         } else {
@@ -329,9 +326,9 @@
                     <i class="fa-solid fa-file-pdf text-danger me-1"></i> ${src.filename}
                 </div>
                 <div class="citation-page text-muted small mb-2">
-                    Page: <span class="text-white">${src.page}</span>
+                    Page: <span class="text-dark">${src.page}</span>
                 </div>
-                <div class="citation-content text-muted small p-2 bg-dark-soft rounded" style="max-height: 120px; overflow-y: auto;">
+                <div class="citation-content text-muted small p-2 bg-light rounded" style="max-height: 120px; overflow-y: auto;">
                     "${src.content}"
                 </div>
             `;

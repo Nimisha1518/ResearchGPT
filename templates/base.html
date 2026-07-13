@@ -30,7 +30,14 @@
                 </button>
             </div>
             
-            <nav class="sidebar-nav">
+            
+            <div class="px-3 mb-3 mt-2">
+                <a href="{{ url_for('chat_page') }}" class="btn btn-primary w-100 rounded-3 py-2 text-start d-flex align-items-center fw-medium" style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); border: none; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);">
+                    <i class="fa-solid fa-pen-to-square me-2" style="color: white !important;"></i> New Chat
+                </a>
+            </div>
+            <nav class="sidebar-nav pt-0">
+
                 <ul class="nav-list">
                     <li class="nav-item">
                         <a href="{{ url_for('home') }}" class="nav-link {% if request.path == '/' %}active{% endif %}" id="nav-home">
@@ -83,15 +90,17 @@
                 </div>
             </div>
             
-            <div class="sidebar-footer mt-auto">
-                <div class="user-profile d-flex align-items-center">
-                    <div class="avatar me-2"><i class="fa-solid fa-user-astronaut"></i></div>
+            
+            <div class="sidebar-footer mt-auto p-3 bg-transparent border-0">
+                <div class="user-profile d-flex align-items-center bg-white border border-light p-2 rounded-3 shadow-sm">
+                    <div class="avatar me-2"><i class="fa-solid fa-user"></i></div>
                     <div class="profile-info overflow-hidden">
-                        <h6 class="profile-name mb-0 text-truncate">Researcher Mode</h6>
+                        <h6 class="profile-name mb-0 text-truncate text-dark">Researcher Mode</h6>
                         <span class="profile-status"><span class="status-dot"></span> Gemini AI Active</span>
                     </div>
                 </div>
             </div>
+
         </aside>
 
         <!-- Main Workspace -->

@@ -12,8 +12,16 @@ class Config:
     
     # Path settings
     BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-    UPLOAD_FOLDER = os.path.join(BASE_DIR, os.getenv("UPLOAD_FOLDER", "uploads"))
-    CHROMA_DB_DIR = os.path.join(BASE_DIR, os.getenv("CHROMA_DB_DIR", "data/chromadb"))
+    
+    # Optional persistent directory (e.g. for Hugging Face Spaces)
+    PERSIST_DIR = os.getenv("PERSIST_DIR")
+    if PERSIST_DIR:
+        BASE_DATA_DIR = PERSIST_DIR
+    else:
+        BASE_DATA_DIR = BASE_DIR
+
+    UPLOAD_FOLDER = os.path.join(BASE_DATA_DIR, os.getenv("UPLOAD_FOLDER", "uploads"))
+    CHROMA_DB_DIR = os.path.join(BASE_DATA_DIR, os.getenv("CHROMA_DB_DIR", "data/chromadb"))
     
     # Flask settings
     ENV = os.getenv("FLASK_ENV", "development")
