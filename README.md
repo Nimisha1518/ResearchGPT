@@ -27,12 +27,15 @@ ResearchGPT is a Flask-based research paper assistant that lets you upload PDF p
 - ChromaDB
 - Hugging Face sentence-transformer embeddings
 - Google Gemini via `langchain-google-genai`
+- PyMuPDF for high-speed PDF text extraction
+- Docker (for Hugging Face Spaces deployment)
 - HTML, CSS, and JavaScript frontend
 
 ## Project Structure
 
 ```text
 ResearchGPT/
+├── Dockerfile             # Container configuration for HF Spaces
 ├── app.py                 # Flask routes and API endpoints
 ├── config.py              # Environment and path configuration
 ├── rag_engine.py          # PDF processing, retrieval, chat, summary logic
@@ -88,6 +91,14 @@ Open the app at:
 ```text
 http://localhost:5000
 ```
+
+## Deploy to Hugging Face Spaces
+
+This repository is pre-configured for deployment as a Docker Space on Hugging Face.
+
+1. Create a new Space on Hugging Face, select **Docker** as the SDK, and link this GitHub repository.
+2. In the Space **Settings**, add a new **Repository Secret** named `GEMINI_API_KEY` with your API key.
+3. (Optional but Recommended): Enable **Persistent Storage** in the Space settings and add a **Variable** named `PERSIST_DIR` with the value `/data`. This ensures your uploaded PDFs and ChromaDB index survive when the Space sleeps or restarts.
 
 ## Usage
 
